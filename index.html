@@ -9,6 +9,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
 
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         :root { --primary: #FFD60A; --primary-dark: #E5C000; --bg-start: #1a1a2e; --bg-end: #0f0f1f; --white: #FFFFFF; --gray: #9CA3AF; --radius: 20px; --radius-full: 50px; --safe-bottom: env(safe-area-inset-bottom, 16px); --tab-height: 72px; }
@@ -24,7 +26,6 @@
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
 
-        /* ========== ЭКРАН ДОСТУПА ========== */
         #access-screen {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: radial-gradient(ellipse at center, #1a1a2e 0%, #16213e 50%, #0f0f1f 100%);
@@ -58,7 +59,6 @@
         .access-box .error { color: #F87171; font-size: 13px; background: rgba(239,68,68,0.06); padding: 10px 16px; border-radius: 12px; border: 1px solid rgba(239,68,68,0.08); margin-top: 14px; display: none; }
         .access-box .error.show { display: block; }
 
-        /* ========== ХЕДЕР ========== */
         .header { padding: 16px 20px 12px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.04); position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px); background: rgba(15,15,31,0.8); }
         .header .logo { font-size: 20px; font-weight: 800; background: linear-gradient(135deg, #FFFFFF, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
         .header .logo span { font-weight: 300; -webkit-text-fill-color: rgba(255,255,255,0.3); }
@@ -73,14 +73,12 @@
         .header .auth-buttons button:last-child { background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.06); }
         .header .auth-buttons button:active { transform: scale(0.95); }
 
-        /* ========== СТРАНИЦЫ ========== */
         .page { display: none; padding: 16px 20px 20px; max-width: 600px; margin: 0 auto; animation: fadeIn 0.3s ease; }
         .page.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         .page h2 { font-size: 24px; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.5px; }
         .page h2::after { content: ''; flex: 1; height: 2px; background: linear-gradient(to right, var(--primary), transparent); display: block; margin-top: 4px; }
 
-        /* ========== ТОВАРЫ ========== */
         #products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
         .product-card { background: linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)); border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.04); cursor: pointer; transition: all 0.4s cubic-bezier(0.16,1,0.3,1); }
         .product-card:hover { transform: translateY(-6px); border-color: rgba(255,214,10,0.15); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
@@ -97,7 +95,6 @@
         .product-card .price { font-size: 18px; font-weight: 800; color: var(--primary); }
         .product-card .price span { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.2); }
 
-        /* ========== КОРЗИНА ========== */
         .cart-empty { text-align: center; padding: 60px 20px; color: rgba(255,255,255,0.3); }
         .cart-empty .icon { font-size: 60px; display: block; margin-bottom: 12px; opacity: 0.4; }
         .cart-item { background: linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)); border-radius: 18px; padding: 12px 16px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.04); display: flex; align-items: center; gap: 12px; }
@@ -121,7 +118,6 @@
         .cart-total .btn-checkout:hover { transform: translateY(-2px); }
         .cart-total .btn-checkout:active { transform: scale(0.96); }
 
-        /* ========== ТАББАР ========== */
         .tabbar-wrap { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); width: 360px; max-width: 92vw; z-index: 100; touch-action: none; }
         .tabbar { position: relative; height: 72px; padding: 6px; display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; border-radius: 999px; background: rgba(70,70,72,0.86); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: inset 0 1px rgba(255,255,255,.08), 0 18px 40px rgba(0,0,0,.6); overflow: visible; user-select: none; touch-action: none; }
         .pill { position: absolute; left: 6px; top: 50%; width: calc((100% - 12px) / 3); height: 58px; border-radius: 999px; background: rgba(255,255,255,0.12); backdrop-filter: blur(14px); transform: translateY(-50%); transition: left .42s cubic-bezier(.16,1,.3,1), transform .42s cubic-bezier(.16,1,.3,1); pointer-events: none; will-change: left, transform; }
@@ -135,7 +131,6 @@
         .tab.active .icon { filter: drop-shadow(0 0 10px rgba(255,214,10,.55)); }
         .tab .badge { position: absolute; top: 4px; right: 8px; background: #EF4444; color: white; font-size: 9px; font-weight: 700; min-width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding: 0 5px; }
 
-        /* ========== МОДАЛ ТОВАРА ========== */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(24px); display: none; justify-content: center; align-items: center; z-index: 200; padding: 20px; }
         .modal-overlay.open { display: flex; }
         .modal { background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01)); border-radius: 32px; max-width: 420px; width: 100%; max-height: 92vh; overflow-y: auto; border: 2px solid rgba(255,214,10,0.2); box-shadow: 0 40px 80px rgba(0,0,0,0.6); animation: modalSlide 0.4s cubic-bezier(.16,1,.3,1); padding: 24px 24px 28px; }
@@ -169,7 +164,6 @@
         .modal .btn-add:active { transform: scale(0.96); }
         .modal .btn-add:disabled { opacity: 0.5; cursor: not-allowed; }
 
-        /* ========== ПРОФИЛЬ ========== */
         .profile-card { background: linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)); border-radius: 24px; padding: 28px 24px 32px; border: 1px solid rgba(255,255,255,0.04); text-align: center; }
         .profile-card .avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,214,10,0.2); margin: 0 auto 12px; display: block; }
         .profile-card .username { font-size: 22px; font-weight: 800; }
@@ -185,6 +179,16 @@
         .profile-card .actions .btn-primary:hover { transform: translateY(-2px); }
         .profile-card .actions .btn-danger { background: rgba(239,68,68,0.06); color: #F87171; border: 1px solid rgba(239,68,68,0.08); }
         .profile-card .actions .btn-danger:hover { background: rgba(239,68,68,0.12); }
+        .btn-lol { background: linear-gradient(135deg, #60a5fa, #a78bfa) !important; color: #0f0f1f !important; box-shadow: 0 8px 30px rgba(96, 165, 250, 0.2) !important; }
+        .btn-lol:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(96, 165, 250, 0.3) !important; }
+        .btn-cashback { background: linear-gradient(135deg, #22c55e, #16a34a) !important; color: #0f0f1f !important; box-shadow: 0 8px 30px rgba(34, 197, 94, 0.2) !important; }
+        .btn-cashback:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(34, 197, 94, 0.3) !important; }
+
+        .lol-balance-box { background: rgba(255, 215, 0, 0.06); border-radius: 12px; padding: 12px 16px; border: 1px solid rgba(255, 215, 0, 0.08); }
+        .lol-balance-box .label { font-size: 12px; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.5px; }
+        .lol-balance-box .balance { font-size: 28px; font-weight: 800; color: var(--primary); }
+        .lol-balance-box .sub { font-size: 11px; color: rgba(255,255,255,0.15); }
+
         .no-account { text-align: center; padding: 60px 20px; }
         .no-account .icon { font-size: 56px; display: block; margin-bottom: 12px; opacity: 0.4; }
         .no-account p { font-size: 16px; color: rgba(255,255,255,0.3); margin-bottom: 20px; }
@@ -194,7 +198,6 @@
         .no-account .buttons .btn-primary { background: linear-gradient(135deg, var(--primary), #FF8C00); color: #0f0f1f; }
         .no-account .buttons .btn-secondary { background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.06); }
 
-        /* ========== МОДАЛ ОФОРМЛЕНИЯ ========== */
         .modal .order-items { margin-bottom: 14px; }
         .modal .order-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 14px; }
         .modal .order-item:last-child { border-bottom: none; }
@@ -203,6 +206,26 @@
         .modal .order-item .price { font-weight: 600; color: var(--primary); }
         .modal .order-total { display: flex; justify-content: space-between; padding: 12px 0 0; border-top: 2px solid rgba(255,214,10,0.1); font-size: 18px; font-weight: 700; }
         .modal .order-total .total-price { color: var(--primary); font-size: 22px; }
+
+        .lol-toggle-group { margin: 14px 0 10px; display: none; }
+        .lol-toggle-group .toggle-wrap { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: rgba(255, 215, 0, 0.04); border-radius: 16px; border: 1px solid rgba(255, 215, 0, 0.06); }
+        .lol-toggle-group .toggle-wrap .info .title { font-weight: 600; font-size: 14px; }
+        .lol-toggle-group .toggle-wrap .info .sub { font-size: 12px; color: rgba(255,255,255,0.3); }
+        .lol-toggle-group .toggle-wrap .switch { position: relative; display: inline-block; width: 48px; height: 26px; flex-shrink: 0; }
+        .lol-toggle-group .toggle-wrap .switch input { opacity: 0; width: 0; height: 0; }
+        .lol-toggle-group .toggle-wrap .switch .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.12); transition: 0.3s; border-radius: 26px; }
+        .lol-toggle-group .toggle-wrap .switch .slider::before { content: ''; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px; background: #fff; transition: 0.3s; border-radius: 50%; }
+        .lol-toggle-group .toggle-wrap .switch input:checked + .slider { background: linear-gradient(135deg, #60a5fa, #a78bfa); }
+        .lol-toggle-group .toggle-wrap .switch input:checked + .slider::before { transform: translateX(22px); }
+        .lol-spend-section { display: none; margin-top: 12px; }
+        .lol-spend-section .spend-row { display: flex; gap: 10px; align-items: center; }
+        .lol-spend-section .spend-row input { flex: 1; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.04); color: #FFFFFF; font-size: 14px; outline: none; font-family: 'Inter', sans-serif; }
+        .lol-spend-section .spend-row input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(255,214,10,0.08); }
+        .lol-spend-section .spend-row .rub-label { font-size: 13px; color: rgba(255,255,255,0.3); flex-shrink: 0; }
+        .lol-spend-section .spend-row .rub-label span { color: var(--primary); font-weight: 600; }
+        .lol-spend-section .available { font-size: 12px; color: rgba(255,255,255,0.2); margin-top: 6px; }
+        .lol-spend-section .available span { color: var(--primary); }
+
         .modal .form-group { margin-bottom: 14px; }
         .modal .form-group label { display: block; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.3); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
         .modal .form-group .input-wrap { position: relative; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); transition: all 0.3s; overflow: hidden; }
@@ -216,13 +239,11 @@
         .modal .payment-options button.active { border-color: var(--primary); background: rgba(255,214,10,0.06); color: var(--primary); }
         .modal .payment-options button.disabled { opacity: 0.3; cursor: not-allowed; }
 
-        /* ========== МОДАЛ СПАСИБО ========== */
         .thanks-modal .modal { text-align: center; }
         .thanks-modal .big-icon { font-size: 64px; display: block; margin-bottom: 8px; animation: popIn 0.6s cubic-bezier(.16,1,.3,1) 0.2s both; }
         @keyframes popIn { 0% { transform: scale(0); opacity: 0; } 60% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
         .thanks-modal .order-number { font-size: 28px; font-weight: 900; background: linear-gradient(135deg, var(--primary), #FF8C00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 
-        /* ========== МОДАЛ ЗАКАЗЫ ========== */
         .orders-modal .order-card {
             background: rgba(255,255,255,0.03);
             border-radius: 16px;
@@ -245,33 +266,79 @@
         .orders-modal .order-card .status.delivered { background: rgba(74,222,128,0.1); color: #4ADE80; }
         .orders-modal .order-card .status.cancelled { background: rgba(248,113,113,0.1); color: #F87171; }
         .orders-modal .order-card .amount { font-weight: 700; color: var(--primary); }
-        .orders-modal .order-card .btn-code {
-            padding: 6px 16px;
-            border: none;
-            border-radius: 60px;
-            background: linear-gradient(135deg, var(--primary), #FF8C00);
-            font-family: 'Inter', sans-serif;
-            font-size: 12px;
-            font-weight: 700;
-            color: #0f0f1f;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
+        .orders-modal .order-card .btn-code { padding: 6px 16px; border: none; border-radius: 60px; background: linear-gradient(135deg, var(--primary), #FF8C00); font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700; color: #0f0f1f; cursor: pointer; transition: all 0.3s; }
         .orders-modal .order-card .btn-code:hover { transform: scale(1.05); }
         .orders-modal .order-card .btn-code:active { transform: scale(0.95); }
         .orders-modal .order-card .btn-code:disabled { opacity: 0.4; cursor: not-allowed; }
-        .orders-modal .order-card .code-display {
-            font-size: 18px;
-            font-weight: 800;
-            color: var(--primary);
-            letter-spacing: 2px;
-            background: rgba(255,214,10,0.06);
-            padding: 4px 12px;
-            border-radius: 8px;
-            border: 1px solid rgba(255,214,10,0.1);
-        }
+        .orders-modal .order-card .code-display { font-size: 18px; font-weight: 800; color: var(--primary); letter-spacing: 2px; background: rgba(255,214,10,0.06); padding: 4px 12px; border-radius: 8px; border: 1px solid rgba(255,214,10,0.1); }
 
-        /* ========== АДАПТИВ ========== */
+        .lol-auth-container {
+            background: rgba(18, 24, 38, .72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,255,255,.08);
+            box-shadow: 0 18px 45px rgba(0,0,0,.45);
+            border-radius: 24px;
+            padding: 24px;
+            max-width: 420px;
+            width: 100%;
+            margin: 0 auto;
+            color: #eaf1ff;
+            font-family: 'Comfortaa', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        .lol-auth-container .brand { text-align:center; margin-bottom:20px; }
+        .lol-auth-container .brand h2 { font-size: 22px; font-weight: 700; background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0; }
+        .lol-auth-container .brand .sub { font-size: 13px; color: rgba(234, 241, 255, .4); margin-top: 2px; }
+        .lol-auth-tabs { display: flex; gap: 8px; margin-bottom: 20px; background: rgba(40, 40, 50, .85); border-radius: 999px; padding: 6px; border: 1px solid rgba(255,255,255,0.06); }
+        .lol-auth-tabs button { flex: 1; padding: 10px; border: none; border-radius: 999px; background: transparent; color: #6E7BFF; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.3s; font-family: 'Comfortaa', sans-serif; }
+        .lol-auth-tabs button.active { background: rgba(120, 140, 255, .15); color: #7AA2FF; box-shadow: 0 0 20px rgba(120, 140, 255, .15); }
+        .lol-auth-tabs button:hover { color: #7AA2FF; }
+        .lol-auth-container .field { margin-bottom: 14px; }
+        .lol-auth-container .field label { display: block; font-size: 12px; color: rgba(234, 241, 255, .40); font-weight: 600; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .4px; }
+        .lol-auth-container .field input { width: 100%; padding: 14px 16px; background: rgba(40, 40, 50, .85); backdrop-filter: blur(12px); border: 2px solid transparent; background-image: linear-gradient(rgba(40, 40, 50, .85), rgba(40, 40, 50, .85)), linear-gradient(120deg, #5B8CFF, #8A5BFF, #5B8CFF); background-origin: border-box; background-clip: padding-box, border-box; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 8px 18px rgba(0, 0, 0, .6); border-radius: 16px; color: #eaf1ff; font-size: 16px; font-family: 'Comfortaa', sans-serif; transition: .2s; box-sizing: border-box; }
+        .lol-auth-container .field input:focus { outline: none; box-shadow: 0 0 12px rgba(120, 140, 255, .35), 0 8px 18px rgba(0, 0, 0, .6); }
+        .lol-auth-container .field input::placeholder { color: rgba(234, 241, 255, .3); }
+        .lol-auth-container .field input.code-input { text-transform: uppercase; font-family: 'Courier New', monospace; letter-spacing: 4px; font-size: 20px; text-align: center; }
+        .lol-auth-container .btn { width: 100%; padding: 14px 24px; background: rgba(40, 40, 50, .85); backdrop-filter: blur(12px); border: 2px solid transparent; background-image: linear-gradient(rgba(40, 40, 50, .85), rgba(40, 40, 50, .85)), linear-gradient(120deg, #5B8CFF, #8A5BFF, #5B8CFF); background-origin: border-box; background-clip: padding-box, border-box; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 8px 18px rgba(0, 0, 0, .6); cursor: pointer; transition: .2s; border-radius: 50px; font-weight: 700; color: white; font-size: 16px; font-family: 'Comfortaa', sans-serif; margin-top: 4px; border: none; }
+        .lol-auth-container .btn:hover { box-shadow: 0 0 12px rgba(120, 140, 255, .35), 0 8px 18px rgba(0, 0, 0, .6); }
+        .lol-auth-container .btn:active { transform: scale(.98); }
+        .lol-auth-container .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .lol-auth-container .btn-code { background: rgba(43, 134, 255, 0.15); border: 2px solid #2b86ff; color: #2b86ff; }
+        .lol-auth-container .btn-code:hover { box-shadow: 0 0 12px rgba(43, 134, 255, .5); }
+        .lol-auth-container .msg { padding: 10px 12px; border-radius: 16px; font-weight: 600; margin-bottom: 14px; display: none; font-size: 14px; }
+        .lol-auth-container .msg.show { display: block; }
+        .lol-auth-container .msg.error { color: #fecaca; background: rgba(239, 68, 68, .14); border: 1px solid rgba(239, 68, 68, .25); }
+        .lol-auth-container .msg.success { color: #bbf7d0; background: rgba(34, 197, 94, .12); border: 1px solid rgba(34, 197, 94, .22); }
+        .lol-auth-container .hidden { display: none !important; }
+        .lol-auth-container .spinner { display: inline-block; width: 20px; height: 20px; border: 2px solid rgba(255, 255, 255, 0.1); border-radius: 50%; border-top-color: #3b82f6; animation: spin 1s ease-in-out infinite; vertical-align: middle; margin-right: 8px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .lol-auth-divider { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: rgba(234, 241, 255, .3); font-size: 12px; font-weight: 600; }
+        .lol-auth-divider::before, .lol-auth-divider::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.06); }
+        .lol-auth-success { text-align: center; padding: 20px; }
+        .lol-auth-success .icon { font-size: 48px; margin-bottom: 12px; }
+        .lol-auth-success h3 { font-size: 20px; margin-bottom: 4px; background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .lol-auth-success p { color: rgba(234, 241, 255, .5); font-size: 14px; }
+
+        /* ===== КЕШБЕК МОДАЛКА ===== */
+        .cashback-order-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 6px;
+            border: 1px solid rgba(255,255,255,0.04);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .cashback-order-card:hover { border-color: rgba(255,214,10,0.1); background: rgba(255,255,255,0.05); }
+        .cashback-order-card.selected { border-color: var(--primary); background: rgba(255,215,0,0.08); }
+        .cashback-order-card .number { font-weight: 600; font-size: 14px; }
+        .cashback-order-card .amount { font-weight: 700; color: var(--primary); }
+
         @media (max-width: 480px) {
             body { padding-bottom: calc(var(--tab-height) + 20px); }
             .page { padding: 12px 14px 14px; }
@@ -295,13 +362,14 @@
             .profile-card .stats { grid-template-columns: repeat(2, 1fr); }
             .orders-modal .order-card { flex-direction: column; align-items: stretch; }
             .orders-modal .order-card .btn-code { width: 100%; }
+            .lol-spend-section .spend-row { flex-direction: column; align-items: stretch; }
+            .cashback-order-card { flex-direction: column; align-items: stretch; }
         }
         @media (min-width: 600px) { #products-grid { grid-template-columns: repeat(3, 1fr); } }
     </style>
 </head>
 <body>
 
-    <!-- ========== ЭКРАН ДОСТУПА ========== -->
     <div id="access-screen">
         <div class="access-box">
             <span class="lock-icon">🔐</span>
@@ -316,7 +384,6 @@
         </div>
     </div>
 
-    <!-- ========== ОСНОВНОЙ САЙТ ========== -->
     <div id="main-site" style="display:none;">
 
         <header class="header">
@@ -375,9 +442,8 @@
             </nav>
         </div>
 
-        <!-- ========== МОДАЛЫ ========== -->
+        <!-- ===== МОДАЛЫ ===== -->
 
-        <!-- ЛОГИН -->
         <div class="modal-overlay" id="login-modal">
             <div class="modal">
                 <button class="close-btn" onclick="window.closeModal('login-modal')">✕</button>
@@ -403,7 +469,6 @@
             </div>
         </div>
 
-        <!-- РЕГИСТРАЦИЯ -->
         <div class="modal-overlay" id="register-modal">
             <div class="modal">
                 <button class="close-btn" onclick="window.closeModal('register-modal')">✕</button>
@@ -440,7 +505,6 @@
             </div>
         </div>
 
-        <!-- МОДАЛ ТОВАРА -->
         <div class="modal-overlay product-modal" id="product-modal">
             <div class="modal">
                 <button class="close-btn" onclick="window.closeModal('product-modal')">✕</button>
@@ -465,7 +529,7 @@
             </div>
         </div>
 
-        <!-- МОДАЛ ОФОРМЛЕНИЯ -->
+        <!-- ===== МОДАЛ ОФОРМЛЕНИЯ ===== -->
         <div class="modal-overlay checkout-modal" id="checkout-modal">
             <div class="modal">
                 <button class="close-btn" onclick="window.closeModal('checkout-modal')">✕</button>
@@ -497,11 +561,32 @@
                         <button class="disabled" data-method="beznal" onclick="window.selectPayment('beznal')">💳 Безнал ❌</button>
                     </div>
                 </div>
+
+                <div class="lol-toggle-group" id="lolToggleGroup">
+                    <div class="toggle-wrap">
+                        <div class="info">
+                            <div class="title">🤣 Списать LOL коины</div>
+                            <div class="sub">500 LOL = 1 ₽</div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="lolToggle" onchange="window.toggleLolSpend()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="lol-spend-section" id="lolSpendSection">
+                        <div class="spend-row">
+                            <input type="number" id="lolSpendAmount" placeholder="Сколько LOL списать?" min="500" step="500" oninput="window.updateLolSpend()">
+                            <span class="rub-label">= <span id="lolSpendRub">0</span> ₽</span>
+                        </div>
+                        <div class="available">Доступно: <span id="lolAvailableBalance">0</span> LOL</div>
+                    </div>
+                </div>
+
                 <button class="btn-add" onclick="window.confirmOrder()">🚀 Оформить заказ</button>
             </div>
         </div>
 
-        <!-- МОДАЛ СПАСИБО -->
+        <!-- ===== МОДАЛ СПАСИБО ===== -->
         <div class="modal-overlay thanks-modal" id="thanks-modal">
             <div class="modal">
                 <span class="big-icon">🎉</span>
@@ -517,7 +602,7 @@
             </div>
         </div>
 
-        <!-- МОДАЛ ЗАКАЗЫ -->
+        <!-- ===== МОДАЛ ЗАКАЗЫ ===== -->
         <div class="modal-overlay orders-modal" id="orders-modal">
             <div class="modal">
                 <button class="close-btn" onclick="window.closeModal('orders-modal')">✕</button>
@@ -528,7 +613,7 @@
             </div>
         </div>
 
-        <!-- МОДАЛ ДЕТАЛИ ЗАКАЗА -->
+        <!-- ===== МОДАЛ ДЕТАЛИ ЗАКАЗА ===== -->
         <div class="modal-overlay order-detail-modal" id="order-detail-modal">
             <div class="modal">
                 <button class="close-btn" onclick="window.closeModal('order-detail-modal')">✕</button>
@@ -536,9 +621,78 @@
             </div>
         </div>
 
+        <!-- ===== МОДАЛ LOL AUTH ===== -->
+        <div class="modal-overlay" id="lol-auth-modal">
+            <div class="modal" style="max-width:440px;padding:0;overflow:hidden;border:2px solid rgba(96,165,250,0.2);">
+                <div style="padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.04);">
+                    <h2 style="font-size:18px;font-weight:800;background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">🔐 Подключение LOL ID</h2>
+                    <button class="close-btn" onclick="window.closeModal('lol-auth-modal')" style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.04);font-size:18px;cursor:pointer;color:rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center;">✕</button>
+                </div>
+                <div style="padding:20px 20px 24px;">
+                    <div class="lol-auth-container" style="background:transparent;box-shadow:none;padding:0;border:none;backdrop-filter:none;">
+                        <div class="brand">
+                            <h2 style="font-size:18px;">Вход в LOL ID</h2>
+                            <div class="sub">Войдите чтобы подключить аккаунт</div>
+                        </div>
+                        <div class="lol-auth-tabs" id="lolAuthTabs">
+                            <button class="active" data-tab="code">🔑 По коду</button>
+                            <button data-tab="login">👤 Логин/Пароль</button>
+                        </div>
+                        <div id="lolCodeTab">
+                            <div class="field">
+                                <label>Код из LOL Auth</label>
+                                <input type="text" id="lolCodeInput" class="code-input" placeholder="A1B2C3D4" maxlength="8" autocomplete="off">
+                            </div>
+                            <button class="btn btn-code" id="lolCodeBtn">🚀 Войти по коду</button>
+                            <div class="msg" id="lolCodeMsg"></div>
+                            <div style="text-align:center;margin-top:10px;font-size:12px;color:rgba(234,241,255,.3);">
+                                💡 Получите код в <strong style="color:#60a5fa;">LOL Messenger</strong>
+                            </div>
+                        </div>
+                        <div id="lolLoginTab" class="hidden">
+                            <div class="field">
+                                <label>Логин</label>
+                                <input id="lolLoginInput" placeholder="например: l0l_user">
+                            </div>
+                            <div class="field">
+                                <label>Пароль</label>
+                                <input id="lolPassInput" type="password" placeholder="••••••••">
+                            </div>
+                            <button class="btn" id="lolLoginBtn">Войти</button>
+                            <div class="msg" id="lolLoginMsg"></div>
+                            <div style="text-align:center;margin-top:10px;font-size:12px;color:rgba(234,241,255,.3);">
+                                Нет аккаунта? Зарегистрируйтесь в <strong style="color:#60a5fa;">LOL Messenger</strong>
+                            </div>
+                        </div>
+                        <div id="lolAuthSuccess" class="hidden">
+                            <div class="lol-auth-success">
+                                <div class="icon">✅</div>
+                                <h3 id="lolWelcomeText">Добро пожаловать!</h3>
+                                <p>Вы успешно вошли в LOL ID</p>
+                                <button class="btn" id="lolLogoutBtn" style="margin-top:16px;background:rgba(239,68,68,0.2);border:1px solid #ef4444;color:#fecaca;">🚪 Выйти</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== МОДАЛ КЕШБЕК ===== -->
+        <div class="modal-overlay" id="cashback-modal">
+            <div class="modal" style="max-width:440px;">
+                <button class="close-btn" onclick="document.getElementById('cashback-modal').remove()">✕</button>
+                <h2 style="font-size:20px;font-weight:800;margin-bottom:4px;">💰 Запросить кешбек</h2>
+                <p style="color:rgba(255,255,255,0.3);font-size:14px;margin-bottom:16px;">Выберите заказ для получения кешбека 10%</p>
+                <div id="cashback-orders-list" style="max-height:400px;overflow-y:auto;"></div>
+                <div id="cashback-info" style="margin-top:12px;padding:12px;background:rgba(255,215,0,0.04);border-radius:12px;border:1px solid rgba(255,215,0,0.06);display:none;">
+                    <div style="font-size:13px;color:rgba(255,255,255,0.3);">🎯 Кешбек 10% = <span id="cashback-amount">0</span> LOL</div>
+                    <button class="btn-add" onclick="window.submitCashbackRequest()" style="margin-top:10px;">📩 Отправить заявку</button>
+                </div>
+            </div>
+        </div>
+
     </div>
 
-    <!-- ========== FIREBASE IMPORT MAP ========== -->
     <script type="importmap">
         {
             "imports": {
@@ -549,7 +703,6 @@
         }
     </script>
 
-    <!-- ========== ГЛОБАЛЬНЫЙ СКРИПТ ========== -->
     <script>
         window.checkAccess = function() {
             const password = document.getElementById('access-password').value;
@@ -575,15 +728,18 @@
             }
         };
         window.initAppCallback = null;
+        window.lolDb = null;
+        window.applyCashback = null;
+        let selectedCashbackOrder = null;
     </script>
 
-    <!-- ========== ОСНОВНОЙ JS МОДУЛЬ ========== -->
     <script type="module">
         import { initializeApp } from "firebase/app";
-        import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, doc, updateDoc, deleteDoc, query, where, orderBy } from "firebase/firestore";
+        import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, doc, updateDoc, deleteDoc, query, where, orderBy, increment, runTransaction } from "firebase/firestore";
         import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
 
-        const firebaseConfig = {
+        // ===== ОСНОВНАЯ БД =====
+        const mainFirebaseConfig = {
             apiKey: "AIzaSyAOYhNETRIlEZHV9QiwGp1RkAx_WBv1rds",
             authDomain: "shopstars-4e146.firebaseapp.com",
             projectId: "shopstars-4e146",
@@ -592,10 +748,33 @@
             appId: "1:563924905923:web:dedd88dcf89434c90d9776"
         };
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const storage = getStorage(app);
+        // ===== БД LOL =====
+        const lolFirebaseConfig = {
+            apiKey: "AIzaSyCl9xOzUawqggpwyZQupGYm67RiWT42b7A",
+            authDomain: "lol-messenger-76286.firebaseapp.com",
+            projectId: "lol-messenger-76286",
+            storageBucket: "lol-messenger-76286.firebasestorage.app",
+            messagingSenderId: "573143866457",
+            appId: "1:573143866457:web:fb7ed67ea66848e6da2548"
+        };
 
+        const mainApp = initializeApp(mainFirebaseConfig);
+        const mainDb = getFirestore(mainApp);
+        const storage = getStorage(mainApp);
+
+        let lolApp = null;
+        let lolDb = null;
+        try {
+            lolApp = initializeApp(lolFirebaseConfig, 'lol');
+            lolDb = getFirestore(lolApp);
+            window.lolDb = lolDb;
+        } catch (e) {
+            console.log('LOL DB уже инициализирована или ошибка:', e);
+            lolDb = getFirestore(initializeApp(lolFirebaseConfig, 'lol'));
+            window.lolDb = lolDb;
+        }
+
+        // ========== SHA-256 ==========
         async function sha256(message) {
             const msgBuffer = new TextEncoder().encode(message);
             const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
@@ -608,14 +787,18 @@
             reader.onload = (e) => {
                 const img = new Image();
                 img.onload = () => {
-                    let width = img.width, height = img.height;
+                    let width = img.width,
+                        height = img.height;
                     if (width > height) {
-                        if (width > maxWidth) { height *= maxWidth / width; width = maxWidth; }
+                        if (width > maxWidth) { height *= maxWidth / width;
+                            width = maxWidth; }
                     } else {
-                        if (height > maxHeight) { width *= maxHeight / height; height = maxHeight; }
+                        if (height > maxHeight) { width *= maxHeight / height;
+                            height = maxHeight; }
                     }
                     const canvas = document.createElement('canvas');
-                    canvas.width = width; canvas.height = height;
+                    canvas.width = width;
+                    canvas.height = height;
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, width, height);
                     let quality = 0.9;
@@ -652,6 +835,7 @@
         let currentProductId = null;
         let registerAvatarFile = null;
         let modalQty = 1;
+        let lolUserData = null;
 
         window.switchTab = function(index) {
             const pages = ['products', 'cart', 'profile'];
@@ -667,15 +851,22 @@
             pill.style.left = (PAD + tabWidth * index) + 'px';
             if (page === 'profile') renderProfile();
             if (page === 'cart') renderCart();
+            if (page === 'profile') updateLolToggleVisibility();
         };
 
         window.openModal = function(id) {
-            document.getElementById(id).classList.add('open');
-            document.body.style.overflow = 'hidden';
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
         };
         window.closeModal = function(id) {
-            document.getElementById(id).classList.remove('open');
-            document.body.style.overflow = '';
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.remove('open');
+                document.body.style.overflow = '';
+            }
         };
         document.querySelectorAll('.modal-overlay').forEach(el => {
             el.addEventListener('click', (e) => {
@@ -711,7 +902,7 @@
             }
             try {
                 const hashed = simpleHash(password);
-                const q = query(collection(db, 'users'), where('username', '==', username));
+                const q = query(collection(mainDb, 'users'), where('username', '==', username));
                 const snapshot = await getDocs(q);
                 if (snapshot.empty) {
                     errorEl.textContent = '⚠️ Пользователь не найден';
@@ -733,6 +924,9 @@
                     renderCart();
                     updateCartBadge();
                     localStorage.setItem('shop_user', JSON.stringify({ id: currentUser.id }));
+                    if (currentUserData.lolId) {
+                        await loadLolUserData(currentUserData.lolId);
+                    }
                 } else {
                     errorEl.textContent = '⚠️ Неверный пароль';
                     errorEl.style.display = 'block';
@@ -764,7 +958,7 @@
                 return;
             }
             try {
-                const q = query(collection(db, 'users'), where('username', '==', username));
+                const q = query(collection(mainDb, 'users'), where('username', '==', username));
                 const snapshot = await getDocs(q);
                 if (!snapshot.empty) {
                     errorEl.textContent = '⚠️ Этот никнейм уже занят';
@@ -779,8 +973,18 @@
                     await uploadBytes(storageRef, registerAvatarFile);
                     avatarUrl = await getDownloadURL(storageRef);
                 }
-                const userData = { username, password: hashed, avatar: avatarUrl || '', createdAt: new Date() };
-                const docRef = await addDoc(collection(db, 'users'), userData);
+                const userData = {
+                    username,
+                    password: hashed,
+                    avatar: avatarUrl || '',
+                    createdAt: new Date(),
+                    lolId: null,
+                    lolNick: null,
+                    lolAvatar: null,
+                    lolLogin: null,
+                    lolBalance: 0
+                };
+                const docRef = await addDoc(collection(mainDb, 'users'), userData);
                 currentUser = { id: docRef.id, ...userData };
                 currentUserData = userData;
                 updateHeader();
@@ -808,8 +1012,10 @@
         window.logout = function() {
             currentUser = null;
             currentUserData = null;
+            lolUserData = null;
             cart = [];
             localStorage.removeItem('shop_user');
+            localStorage.removeItem('lol_auth_session');
             updateHeader();
             renderProfile();
             renderCart();
@@ -831,9 +1037,298 @@
             }
         };
 
+        async function loadLolUserData(lolId) {
+            if (!lolId || !lolDb) return;
+            try {
+                const docSnap = await getDoc(doc(lolDb, 'users', lolId));
+                if (docSnap.exists()) {
+                    lolUserData = { id: docSnap.id, ...docSnap.data() };
+                    if (currentUserData && lolUserData.balance !== undefined) {
+                        if (currentUserData.lolBalance !== lolUserData.balance) {
+                            await updateDoc(doc(mainDb, 'users', currentUser.id), {
+                                lolBalance: lolUserData.balance
+                            });
+                            currentUserData.lolBalance = lolUserData.balance;
+                        }
+                    }
+                    renderProfile();
+                    updateLolToggleVisibility();
+                }
+            } catch (error) {
+                console.error('Ошибка загрузки LOL данных:', error);
+            }
+        }
+
+        async function lolSha256Hex(text) {
+            const enc = new TextEncoder();
+            const data = enc.encode(text);
+            const hash = await crypto.subtle.digest('SHA-256', data);
+            const bytes = Array.from(new Uint8Array(hash));
+            return bytes.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        async function lolFindUserByLogin(login) {
+            if (!lolDb) return null;
+            const snap = await getDocs(query(collection(lolDb, 'users'), where('login', '==', login), limit(1)));
+            if (snap.empty) return null;
+            const d = snap.docs[0];
+            return { uid: d.id, data: d.data() };
+        }
+
+        async function lolLoadUser(uid) {
+            if (!lolDb) return null;
+            const snap = await getDoc(doc(lolDb, 'users', uid));
+            if (!snap.exists) throw new Error('Аккаунт не найден.');
+            return { uid: snap.id, ...snap.data() };
+        }
+
+        async function lolLoginWithPassword(login, pass) {
+            const found = await lolFindUserByLogin(login);
+            if (!found) throw new Error('Аккаунт не найден.');
+            const { uid, data } = found;
+            const calc = await lolSha256Hex(`${login}:${pass}:${data.salt}`);
+            if (calc !== data.passwordHash) throw new Error('Неверный пароль.');
+            const user = await lolLoadUser(uid);
+            return user;
+        }
+
+        async function lolLoginWithCode(code) {
+            if (!lolDb) throw new Error('LOL DB не доступна');
+            const snapshot = await getDocs(query(collection(lolDb, 'auth_codes'), where('code', '==', code.toUpperCase())));
+            if (snapshot.empty) throw new Error('Неверный код или код истёк');
+            const docSnap = snapshot.docs[0];
+            const data = docSnap.data();
+            if (data.expiresAt < Date.now()) throw new Error('Код истёк! Получите новый в LOL Auth');
+            const user = await lolLoadUser(data.userId);
+            await deleteDoc(doc(lolDb, 'auth_codes', docSnap.id));
+            return user;
+        }
+
+        window.openLolAuth = function() {
+            if (!currentUser) {
+                alert('⚠️ Сначала войдите в аккаунт');
+                return;
+            }
+            window.openModal('lol-auth-modal');
+            initLolAuth();
+        };
+
+        function initLolAuth() {
+            const container = document.getElementById('lol-auth-modal');
+            if (!container) return;
+
+            const tabs = container.querySelectorAll('#lolAuthTabs button');
+            const codeTab = container.querySelector('#lolCodeTab');
+            const loginTab = container.querySelector('#lolLoginTab');
+            const successBlock = container.querySelector('#lolAuthSuccess');
+            const codeInput = container.querySelector('#lolCodeInput');
+            const codeBtn = container.querySelector('#lolCodeBtn');
+            const codeMsg = container.querySelector('#lolCodeMsg');
+            const loginInput = container.querySelector('#lolLoginInput');
+            const passInput = container.querySelector('#lolPassInput');
+            const loginBtn = container.querySelector('#lolLoginBtn');
+            const loginMsg = container.querySelector('#lolLoginMsg');
+            const welcomeText = container.querySelector('#lolWelcomeText');
+            const logoutBtn = container.querySelector('#lolLogoutBtn');
+
+            function showMsg(el, text, type = 'error') {
+                el.textContent = text;
+                el.className = 'msg show ' + type;
+                setTimeout(() => { el.className = 'msg'; }, 5000);
+            }
+            function clearMsg(el) { el.className = 'msg'; el.textContent = ''; }
+
+            tabs.forEach(btn => {
+                btn.onclick = function() {
+                    tabs.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    if (this.dataset.tab === 'code') {
+                        codeTab.classList.remove('hidden');
+                        loginTab.classList.add('hidden');
+                        clearMsg(codeMsg);
+                        clearMsg(loginMsg);
+                    } else {
+                        codeTab.classList.add('hidden');
+                        loginTab.classList.remove('hidden');
+                        clearMsg(codeMsg);
+                        clearMsg(loginMsg);
+                    }
+                };
+            });
+
+            codeBtn.onclick = async () => {
+                const code = codeInput.value.trim().toUpperCase();
+                if (!code || code.length < 8) {
+                    showMsg(codeMsg, 'Введите 8-значный код', 'error');
+                    return;
+                }
+                codeBtn.disabled = true;
+                codeBtn.innerHTML = '<span class="spinner"></span> Проверка...';
+                clearMsg(codeMsg);
+                try {
+                    const user = await lolLoginWithCode(code);
+                    await onLolAuthSuccess(user);
+                    showMsg(codeMsg, '✅ Вход выполнен!', 'success');
+                } catch (error) {
+                    showMsg(codeMsg, error.message, 'error');
+                } finally {
+                    codeBtn.disabled = false;
+                    codeBtn.textContent = '🚀 Войти по коду';
+                }
+            };
+
+            codeInput.oninput = function() {
+                if (this.value.length >= 8) codeBtn.click();
+            };
+            codeInput.onkeydown = (e) => { if (e.key === 'Enter') codeBtn.click(); };
+
+            loginBtn.onclick = async () => {
+                const login = loginInput.value.trim();
+                const pass = passInput.value;
+                if (!login || !pass) {
+                    showMsg(loginMsg, 'Заполните логин и пароль', 'error');
+                    return;
+                }
+                loginBtn.disabled = true;
+                loginBtn.innerHTML = '<span class="spinner"></span> Вход...';
+                clearMsg(loginMsg);
+                try {
+                    const user = await lolLoginWithPassword(login, pass);
+                    await onLolAuthSuccess(user);
+                    showMsg(loginMsg, '✅ Вход выполнен!', 'success');
+                } catch (error) {
+                    showMsg(loginMsg, error.message, 'error');
+                } finally {
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = 'Войти';
+                }
+            };
+
+            passInput.onkeydown = (e) => { if (e.key === 'Enter') loginBtn.click(); };
+
+            logoutBtn.onclick = async () => {
+                if (confirm('Отключить LOL ID от аккаунта?')) {
+                    await updateDoc(doc(mainDb, 'users', currentUser.id), {
+                        lolId: null,
+                        lolNick: null,
+                        lolAvatar: null,
+                        lolLogin: null,
+                        lolBalance: 0
+                    });
+                    currentUserData.lolId = null;
+                    currentUserData.lolNick = null;
+                    currentUserData.lolAvatar = null;
+                    currentUserData.lolLogin = null;
+                    currentUserData.lolBalance = 0;
+                    lolUserData = null;
+                    localStorage.removeItem('lol_auth_session');
+                    closeModal('lol-auth-modal');
+                    renderProfile();
+                    updateLolToggleVisibility();
+                    alert('✅ LOL ID отключён');
+                }
+            };
+
+            async function checkLolSession() {
+                try {
+                    const saved = localStorage.getItem('lol_auth_session');
+                    if (saved) {
+                        const data = JSON.parse(saved);
+                        if (data.uid && data.login) {
+                            const user = await lolLoadUser(data.uid);
+                            if (user) {
+                                await onLolAuthSuccess(user);
+                                return true;
+                            }
+                        }
+                    }
+                } catch (e) {}
+                return false;
+            }
+
+            async function onLolAuthSuccess(user) {
+                localStorage.setItem('lol_auth_session', JSON.stringify({
+                    uid: user.uid,
+                    login: user.login,
+                    nick: user.nick,
+                    timestamp: Date.now()
+                }));
+
+                await updateDoc(doc(mainDb, 'users', currentUser.id), {
+                    lolId: user.uid,
+                    lolNick: user.nick || user.login,
+                    lolAvatar: user.avatar || '',
+                    lolLogin: user.login,
+                    lolBalance: user.balance || 0
+                });
+
+                currentUserData.lolId = user.uid;
+                currentUserData.lolNick = user.nick || user.login;
+                currentUserData.lolAvatar = user.avatar || '';
+                currentUserData.lolLogin = user.login;
+                currentUserData.lolBalance = user.balance || 0;
+                lolUserData = user;
+
+                codeTab.classList.add('hidden');
+                loginTab.classList.add('hidden');
+                successBlock.classList.remove('hidden');
+                welcomeText.textContent = `Привет, ${user.nick || user.login}!`;
+
+                renderProfile();
+                updateLolToggleVisibility();
+                alert('✅ LOL ID успешно подключён!');
+
+                setTimeout(() => {
+                    closeModal('lol-auth-modal');
+                }, 2000);
+            }
+
+            checkLolSession();
+        }
+
+        function updateLolToggleVisibility() {
+            const group = document.getElementById('lolToggleGroup');
+            if (!group) return;
+            if (currentUserData?.lolId && currentUserData?.lolBalance >= 500) {
+                group.style.display = 'block';
+                document.getElementById('lolAvailableBalance').textContent = currentUserData.lolBalance || 0;
+            } else {
+                group.style.display = 'none';
+                document.getElementById('lolToggle').checked = false;
+                document.getElementById('lolSpendSection').style.display = 'none';
+            }
+        }
+
+        window.toggleLolSpend = function() {
+            const toggle = document.getElementById('lolToggle');
+            const section = document.getElementById('lolSpendSection');
+            const available = currentUserData?.lolBalance || 0;
+
+            if (toggle.checked) {
+                if (available < 500) {
+                    alert('⚠️ Недостаточно LOL коинов! Минимум 500.');
+                    toggle.checked = false;
+                    return;
+                }
+                section.style.display = 'block';
+                document.getElementById('lolAvailableBalance').textContent = available;
+                updateLolSpend();
+            } else {
+                section.style.display = 'none';
+                document.getElementById('lolSpendAmount').value = '';
+                document.getElementById('lolSpendRub').textContent = '0';
+            }
+        };
+
+        window.updateLolSpend = function() {
+            const amount = parseInt(document.getElementById('lolSpendAmount').value) || 0;
+            const rub = (amount / 500).toFixed(2);
+            document.getElementById('lolSpendRub').textContent = rub;
+        };
+
         async function loadProducts() {
             try {
-                const q = query(collection(db, 'products'), orderBy('createdAt', 'desc'));
+                const q = query(collection(mainDb, 'products'), orderBy('createdAt', 'desc'));
                 const snapshot = await getDocs(q);
                 products = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
                 renderProducts();
@@ -848,10 +1343,12 @@
                 return;
             }
             grid.innerHTML = products.map(p => {
-                let stockText = 'В наличии', stockClass = 'in';
+                let stockText = 'В наличии',
+                    stockClass = 'in';
                 if (p.stock === 'limited') {
-                    if (p.quantity > 0) { stockText = `${p.quantity} шт.`; stockClass = 'low'; }
-                    else { stockText = 'Нет в наличии'; stockClass = 'out'; }
+                    if (p.quantity > 0) { stockText = `${p.quantity} шт.`;
+                        stockClass = 'low'; } else { stockText = 'Нет в наличии';
+                        stockClass = 'out'; }
                 }
                 return `
                     <div class="product-card" onclick="window.openProduct('${p.id}')">
@@ -876,10 +1373,12 @@
             document.getElementById('product-modal-image').src = product.image || 'https://via.placeholder.com/400x400/2a2a4a/FFD60A?text=No+Image';
             document.getElementById('product-modal-name').textContent = product.name;
             document.getElementById('product-modal-price').textContent = product.price + ' ₽ за шт';
-            let stockText = '✅ В наличии', stockClass = 'in';
+            let stockText = '✅ В наличии',
+                stockClass = 'in';
             if (product.stock === 'limited') {
-                if (product.quantity > 0) { stockText = `📦 В наличии: ${product.quantity} шт.`; stockClass = 'low'; }
-                else { stockText = '❌ Нет в наличии'; stockClass = 'out'; }
+                if (product.quantity > 0) { stockText = `📦 В наличии: ${product.quantity} шт.`;
+                    stockClass = 'low'; } else { stockText = '❌ Нет в наличии';
+                    stockClass = 'out'; }
             }
             const stockEl = document.getElementById('product-modal-stock');
             stockEl.textContent = stockText;
@@ -915,7 +1414,8 @@
             let maxQty = 9999;
             if (product.stock === 'limited') {
                 maxQty = product.quantity || 0;
-                if (val > maxQty) { alert(`⚠️ Доступно только ${maxQty} шт.`); val = maxQty; }
+                if (val > maxQty) { alert(`⚠️ Доступно только ${maxQty} шт.`);
+                    val = maxQty; }
             }
             modalQty = val;
             document.getElementById('product-modal-qty').textContent = modalQty;
@@ -949,17 +1449,18 @@
         async function loadCart() {
             if (!currentUser) { cart = []; return; }
             try {
-                const cartDoc = await getDoc(doc(db, 'carts', currentUser.id));
+                const cartDoc = await getDoc(doc(mainDb, 'carts', currentUser.id));
                 cart = cartDoc.exists() ? cartDoc.data().items || [] : [];
                 renderCart();
                 updateCartBadge();
-            } catch (error) { console.error(error); cart = []; }
+            } catch (error) { console.error(error);
+                cart = []; }
         }
 
         async function saveCart() {
             if (!currentUser) return;
             try {
-                await setDoc(doc(db, 'carts', currentUser.id), { items: cart, updatedAt: new Date() });
+                await setDoc(doc(mainDb, 'carts', currentUser.id), { items: cart, updatedAt: new Date() });
                 renderCart();
                 updateCartBadge();
             } catch (error) { console.error(error); }
@@ -1001,7 +1502,8 @@
                 saveCart();
             }
         };
-        window.removeFromCart = function(index) { cart.splice(index, 1); saveCart(); };
+        window.removeFromCart = function(index) { cart.splice(index, 1);
+            saveCart(); };
 
         function updateCartBadge() {
             const count = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -1020,6 +1522,11 @@
             document.getElementById('checkout-total').textContent = cart.reduce((sum, item) => sum + item.price * item.quantity, 0).toFixed(2) + ' ₽';
             document.getElementById('checkout-telegram').value = '';
             document.getElementById('checkout-comment').value = '';
+            document.getElementById('lolSpendAmount').value = '';
+            document.getElementById('lolSpendRub').textContent = '0';
+            document.getElementById('lolToggle').checked = false;
+            document.getElementById('lolSpendSection').style.display = 'none';
+            updateLolToggleVisibility();
             window.openModal('checkout-modal');
         };
 
@@ -1036,9 +1543,24 @@
             const telegram = document.getElementById('checkout-telegram').value.trim();
             const comment = document.getElementById('checkout-comment').value.trim();
             if (!telegram) { alert('⚠️ Введите Telegram username'); return; }
+
+            let lolSpend = 0;
+            const toggle = document.getElementById('lolToggle');
+            if (toggle && toggle.checked) {
+                lolSpend = parseInt(document.getElementById('lolSpendAmount').value) || 0;
+                if (lolSpend > 0 && lolSpend % 500 !== 0) {
+                    alert('⚠️ Количество LOL коинов должно быть кратно 500');
+                    return;
+                }
+                if (lolSpend > (currentUserData?.lolBalance || 0)) {
+                    alert('⚠️ Недостаточно LOL коинов!');
+                    return;
+                }
+            }
+
             try {
                 for (const item of cart) {
-                    const productRef = doc(db, 'products', item.productId);
+                    const productRef = doc(mainDb, 'products', item.productId);
                     const productDoc = await getDoc(productRef);
                     if (productDoc.exists() && productDoc.data().stock === 'limited') {
                         const available = productDoc.data().quantity || 0;
@@ -1048,49 +1570,115 @@
                         }
                     }
                 }
-                const counterDoc = await getDoc(doc(db, 'system', 'orderCounter'));
+
+                const counterDoc = await getDoc(doc(mainDb, 'system', 'orderCounter'));
                 let counter = counterDoc.exists() ? counterDoc.data().value : 0;
                 counter += 1;
-                await setDoc(doc(db, 'system', 'orderCounter'), { value: counter });
+                await setDoc(doc(mainDb, 'system', 'orderCounter'), { value: counter });
+
                 const orderNumber = String(counter).padStart(6, '0');
                 const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+                const rubDiscount = lolSpend / 500;
+                const finalTotal = Math.max(0, total - rubDiscount);
+
                 const orderData = {
                     orderNumber,
-                    items: cart.map(item => ({ productId: item.productId, name: item.name, price: item.price, quantity: item.quantity, image: item.image || '' })),
-                    total,
+                    items: cart.map(item => ({
+                        productId: item.productId,
+                        name: item.name,
+                        price: item.price,
+                        quantity: item.quantity,
+                        image: item.image || ''
+                    })),
+                    total: total,
+                    finalTotal: finalTotal,
                     status: 'Оформлен',
                     paymentMethod: selectedPayment,
                     telegramUsername: telegram,
                     comment: comment || '',
+                    lolSpend: lolSpend,
+                    lolRubDiscount: rubDiscount,
+                    lolCashback: 0,
                     createdAt: new Date()
                 };
-                const orderRef = collection(db, 'users', currentUser.id, 'orders');
+
+                const orderRef = collection(mainDb, 'users', currentUser.id, 'orders');
                 await addDoc(orderRef, orderData);
-                for (const item of cart) {
-                    const productRef = doc(db, 'products', item.productId);
-                    const productDoc = await getDoc(productRef);
-                    if (productDoc.exists() && productDoc.data().stock === 'limited') {
-                        await updateDoc(productRef, { quantity: (productDoc.data().quantity || 0) - item.quantity });
+
+                if (lolSpend > 0) {
+                    const newBalance = (currentUserData.lolBalance || 0) - lolSpend;
+                    await updateDoc(doc(mainDb, 'users', currentUser.id), {
+                        lolBalance: newBalance
+                    });
+                    currentUserData.lolBalance = newBalance;
+
+                    if (currentUserData.lolId && lolDb) {
+                        const lolUserRef = doc(lolDb, 'users', currentUserData.lolId);
+                        const lolDoc = await getDoc(lolUserRef);
+                        if (lolDoc.exists()) {
+                            await updateDoc(lolUserRef, {
+                                balance: (lolDoc.data().balance || 0) - lolSpend
+                            });
+                        }
+                    }
+
+                    const walletData = await getDoc(doc(mainDb, 'system', 'lolWallet'));
+                    if (walletData.exists() && walletData.data().lolId && lolDb) {
+                        const walletLolId = walletData.data().lolId;
+                        const walletRef = doc(lolDb, 'users', walletLolId);
+                        const walletDoc = await getDoc(walletRef);
+                        if (walletDoc.exists()) {
+                            await updateDoc(walletRef, {
+                                balance: (walletDoc.data().balance || 0) + lolSpend
+                            });
+                        }
+                        await updateDoc(doc(mainDb, 'system', 'lolWallet'), {
+                            lolBalance: (walletData.data().lolBalance || 0) + lolSpend
+                        });
                     }
                 }
+
+                for (const item of cart) {
+                    const productRef = doc(mainDb, 'products', item.productId);
+                    const productDoc = await getDoc(productRef);
+                    if (productDoc.exists() && productDoc.data().stock === 'limited') {
+                        await updateDoc(productRef, {
+                            quantity: (productDoc.data().quantity || 0) - item.quantity
+                        });
+                    }
+                }
+
                 const orderItems = [...cart];
                 cart = [];
                 await saveCart();
+
                 window.closeModal('checkout-modal');
+
                 document.getElementById('thanks-order-number').textContent = orderNumber;
                 document.getElementById('thanks-items').innerHTML = orderItems.map(item => `
                     <div class="order-item"><span class="name">${item.name} <span>×${item.quantity}</span></span><span class="price">${(item.price * item.quantity).toFixed(2)} ₽</span></div>
                 `).join('');
-                document.getElementById('thanks-total').textContent = total.toFixed(2);
+
+                let thanksText = `${finalTotal.toFixed(2)} ₽`;
+                if (lolSpend > 0) {
+                    thanksText += ` (списано ${lolSpend} LOL = ${rubDiscount.toFixed(2)} ₽)`;
+                }
+                document.getElementById('thanks-total').textContent = thanksText;
+
                 window.openModal('thanks-modal');
                 updateCartBadge();
                 loadProducts();
                 renderProfile();
+
             } catch (error) {
                 alert('⚠️ Ошибка оформления: ' + error.message);
+                console.error(error);
             }
         };
 
+        // ================================================================
+        // ====== ПРОФИЛЬ ======
+        // ================================================================
         function renderProfile() {
             const container = document.getElementById('profile-content');
             if (!container) return;
@@ -1107,56 +1695,232 @@
                 `;
                 return;
             }
+
             const avatar = currentUserData.avatar || 'https://via.placeholder.com/96x96/FFD60A/1A1A1A?text=U';
             const username = currentUserData.username || 'User';
+            const lolBalance = currentUserData.lolBalance || 0;
+            const lolId = currentUserData.lolId || null;
+
             container.innerHTML = `
                 <div class="profile-card">
                     <img class="avatar" src="${avatar}" alt="">
                     <div class="username">${username}</div>
                     <div class="user-id">ID: <span>${currentUser.id.slice(0, 8)}</span></div>
                     <div class="stats">
-                        <div class="stat"><div class="number" id="profile-orders-count">0</div><div class="label">Заказов</div></div>
-                        <div class="stat"><div class="number">${cart.length}</div><div class="label">В корзине</div></div>
+                        <div class="stat">
+                            <div class="number" id="profile-orders-count">0</div>
+                            <div class="label">Заказов</div>
+                        </div>
+                        <div class="stat">
+                            <div class="number">${cart.length}</div>
+                            <div class="label">В корзине</div>
+                        </div>
                     </div>
                     <div class="actions">
                         <button class="btn btn-primary" onclick="window.showOrders()">📦 Мои заказы</button>
+                        ${!lolId ? `
+                            <button class="btn btn-lol" onclick="window.openLolAuth()">
+                                🔗 Подключить LOL ID
+                            </button>
+                        ` : `
+                            <div class="lol-balance-box">
+                                <div class="label">🤣 LOL коины</div>
+                                <div class="balance">${lolBalance}</div>
+                                <div class="sub">${currentUserData.lolNick || currentUserData.lolLogin || 'LOL ID подключён'}</div>
+                            </div>
+                        `}
+                        ${lolId ? `
+                            <button class="btn btn-cashback" onclick="window.openCashbackRequest()">
+                                💰 Запросить кешбек
+                            </button>
+                        ` : ''}
                         <button class="btn btn-danger" onclick="window.logout()">🚪 Выйти</button>
                     </div>
                 </div>
             `;
-            const orderRef = collection(db, 'users', currentUser.id, 'orders');
+
+            const orderRef = collection(mainDb, 'users', currentUser.id, 'orders');
             getDocs(orderRef).then(snapshot => {
                 const el = document.getElementById('profile-orders-count');
                 if (el) el.textContent = snapshot.size;
             }).catch(() => {});
         }
 
-        // ========== ОКНО С КОДОМ ==========
-        window.showCodeModal = function(code, orderId) {
-            const modal = document.createElement('div');
-            modal.className = 'modal-overlay open';
-            modal.id = 'code-modal';
-            modal.innerHTML = `
-                <div class="modal" style="max-width:380px;text-align:center;padding:32px 28px 36px;">
-                    <button class="close-btn" onclick="document.getElementById('code-modal').remove()" style="float:right;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,214,10,0.1);background:rgba(255,214,10,0.04);font-size:18px;cursor:pointer;color:rgba(255,214,10,0.4);transition:all 0.3s;display:flex;align-items:center;justify-content:center;">✕</button>
-                    <div style="font-size:56px;display:block;margin-bottom:8px;">🔑</div>
-                    <h2 style="font-size:22px;font-weight:800;color:#FFFFFF;letter-spacing:-0.5px;">Код создан!</h2>
-                    <p style="color:rgba(255,255,255,0.3);font-size:14px;margin-bottom:16px;">Передайте этот код для проверки заказа</p>
-                    <div style="font-size:36px;font-weight:900;letter-spacing:4px;background:linear-gradient(135deg,#FFD60A,#FF8C00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;padding:8px 0;margin-bottom:12px;">${code}</div>
-                    <div style="font-size:13px;color:rgba(255,255,255,0.2);margin-bottom:20px;">⏱️ Действует 5 минут</div>
-                    <button class="btn-add" onclick="document.getElementById('code-modal').remove()" style="width:100%;padding:14px;border:none;border-radius:60px;background:linear-gradient(135deg,#FFD60A,#FF8C00);font-family:'Inter',sans-serif;font-size:15px;font-weight:700;color:#0f0f1f;cursor:pointer;transition:all 0.3s;box-shadow:0 8px 30px rgba(255,214,10,0.15);">✅ Понятно</button>
-                </div>
-            `;
-            document.body.appendChild(modal);
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) modal.remove();
-            });
+        // ================================================================
+        // ====== КЕШБЕК — ЗАПРОС ======
+        // ================================================================
+        window.openCashbackRequest = function() {
+            if (!currentUser) { alert('⚠️ Войдите в систему'); return; }
+            if (!currentUserData.lolId) {
+                alert('⚠️ Подключите LOL ID в профиле');
+                return;
+            }
+
+            selectedCashbackOrder = null;
+            document.getElementById('cashback-info').style.display = 'none';
+            document.getElementById('cashback-amount').textContent = '0';
+            window.openModal('cashback-modal');
+            loadAvailableCashbackOrders();
         };
 
-        // ========== ГЕНЕРАЦИЯ КОДА ==========
+        async function loadAvailableCashbackOrders() {
+            const container = document.getElementById('cashback-orders-list');
+
+            try {
+                // Заказы со статусом "Зачислено"
+                const ordersRef = collection(mainDb, 'users', currentUser.id, 'orders');
+                const q = query(ordersRef, where('status', '==', 'Зачислено'));
+                const snapshot = await getDocs(q);
+
+                // Проверяем, на какие заказы уже поданы заявки
+                const requestsSnapshot = await getDocs(query(
+                    collection(mainDb, 'cashback_requests'),
+                    where('userId', '==', currentUser.id),
+                    where('status', '==', 'pending')
+                ));
+                const pendingOrderIds = new Set();
+                requestsSnapshot.forEach(doc => {
+                    pendingOrderIds.add(doc.data().orderId);
+                });
+
+                // Проверяем, на какие уже одобрены (чтобы не показывать)
+                const approvedSnapshot = await getDocs(query(
+                    collection(mainDb, 'cashback_requests'),
+                    where('userId', '==', currentUser.id),
+                    where('status', '==', 'approved')
+                ));
+                const approvedOrderIds = new Set();
+                approvedSnapshot.forEach(doc => {
+                    approvedOrderIds.add(doc.data().orderId);
+                });
+
+                const orders = [];
+                snapshot.docs.forEach(doc => {
+                    const data = doc.data();
+                    if (!pendingOrderIds.has(doc.id) && !approvedOrderIds.has(doc.id)) {
+                        orders.push({ id: doc.id, ...data });
+                    }
+                });
+
+                if (orders.length === 0) {
+                    container.innerHTML = '<p style="text-align:center;color:rgba(255,255,255,0.3);padding:20px 0;">Нет заказов для запроса кешбека</p>';
+                    return;
+                }
+
+                container.innerHTML = orders.map(order => `
+                    <div class="cashback-order-card" data-order-id="${order.id}" data-total="${order.total}" onclick="window.selectCashbackOrder('${order.id}')">
+                        <span class="number">№${order.orderNumber}</span>
+                        <span class="amount">${order.total.toFixed(2)} ₽</span>
+                        <span style="font-size:12px;color:rgba(255,255,255,0.2);">${order.createdAt?.toDate().toLocaleDateString('ru-RU') || ''}</span>
+                        <span style="font-size:12px;color:#22c55e;">✅ Зачислено</span>
+                    </div>
+                `).join('');
+
+            } catch (error) {
+                console.error('Ошибка загрузки заказов:', error);
+                container.innerHTML = '<p style="color:#F87171;">⚠️ Ошибка загрузки</p>';
+            }
+        }
+
+        window.selectCashbackOrder = function(orderId) {
+            const cards = document.querySelectorAll('.cashback-order-card');
+            cards.forEach(el => el.classList.remove('selected'));
+
+            const card = document.querySelector(`.cashback-order-card[data-order-id="${orderId}"]`);
+            if (!card) return;
+
+            card.classList.add('selected');
+
+            const total = parseFloat(card.dataset.total);
+            const lolCashback = Math.floor(total * 0.1); // 10% от суммы в LOL
+
+            selectedCashbackOrder = {
+                orderId: orderId,
+                total: total,
+                lolCashback: lolCashback
+            };
+
+            document.getElementById('cashback-amount').textContent = lolCashback;
+            document.getElementById('cashback-info').style.display = 'block';
+        };
+
+        window.submitCashbackRequest = async function() {
+            if (!selectedCashbackOrder) {
+                alert('⚠️ Выберите заказ');
+                return;
+            }
+
+            if (!currentUserData.lolId) {
+                alert('⚠️ Подключите LOL ID в профиле');
+                return;
+            }
+
+            try {
+                const requestData = {
+                    userId: currentUser.id,
+                    username: currentUserData.username,
+                    orderId: selectedCashbackOrder.orderId,
+                    total: selectedCashbackOrder.total,
+                    lolCashback: selectedCashbackOrder.lolCashback,
+                    cashbackRub: selectedCashbackOrder.total * 0.1,
+                    lolId: currentUserData.lolId,
+                    lolNick: currentUserData.lolNick || currentUserData.lolLogin,
+                    status: 'pending',
+                    createdAt: new Date(),
+                    requestedBy: currentUser.id
+                };
+
+                // Получаем номер заказа
+                const orderRef = doc(mainDb, 'users', currentUser.id, 'orders', selectedCashbackOrder.orderId);
+                const orderDoc = await getDoc(orderRef);
+                if (orderDoc.exists()) {
+                    requestData.orderNumber = orderDoc.data().orderNumber;
+                }
+
+                await addDoc(collection(mainDb, 'cashback_requests'), requestData);
+
+                alert(`✅ Заявка на кешбек отправлена!\n\n📦 Заказ: ${selectedCashbackOrder.orderId}\n💰 Кешбек: ${selectedCashbackOrder.lolCashback} LOL`);
+
+                window.closeModal('cashback-modal');
+                selectedCashbackOrder = null;
+
+            } catch (error) {
+                alert('⚠️ Ошибка отправки заявки: ' + error.message);
+                console.error(error);
+            }
+        };
+
+        // ================================================================
+        // ====== ЗАКАЗЫ ======
+        // ================================================================
+        window.showOrders = async function() {
+            if (!currentUser) { alert('⚠️ Войдите в систему'); return; }
+            try {
+                const orderRef = collection(mainDb, 'users', currentUser.id, 'orders');
+                const q = query(orderRef, orderBy('createdAt', 'desc'));
+                const snapshot = await getDocs(q);
+                const orders = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                const container = document.getElementById('orders-list');
+                if (orders.length === 0) {
+                    container.innerHTML = '<p style="text-align:center;color:rgba(255,255,255,0.3);padding:20px 0;">У вас пока нет заказов</p>';
+                } else {
+                    const statusMap = { 'Оформлен': 'pending', 'В пути': 'processing', 'На месте': 'processing', 'Зачисление (в течении 1 часа)': 'processing', 'Зачислено': 'delivered', 'Отменен': 'cancelled' };
+                    container.innerHTML = orders.map(order => `
+                        <div class="order-card" onclick="window.showOrderDetail('${order.id}')">
+                            <span class="number">№${order.orderNumber}</span>
+                            <span class="status ${statusMap[order.status] || 'pending'}">${order.status}</span>
+                            <span class="amount">${order.total.toFixed(2)} ₽</span>
+                            <button class="btn-code" onclick="event.stopPropagation(); window.generateCode('${order.id}')">🔑 Получить код</button>
+                        </div>
+                    `).join('');
+                }
+                window.openModal('orders-modal');
+            } catch (error) { alert('⚠️ Ошибка загрузки заказов: ' + error.message); }
+        };
+
         window.generateCode = async function(orderId) {
             try {
-                const q = query(collection(db, 'tempCodes'), where('orderId', '==', orderId));
+                const q = query(collection(mainDb, 'tempCodes'), where('orderId', '==', orderId));
                 const snapshot = await getDocs(q);
                 if (!snapshot.empty) {
                     const existingCode = snapshot.docs[0].id;
@@ -1164,7 +1928,7 @@
                     return;
                 }
                 const code = Math.floor(10000000 + Math.random() * 90000000).toString();
-                await setDoc(doc(db, 'tempCodes', code), {
+                await setDoc(doc(mainDb, 'tempCodes', code), {
                     orderId: orderId,
                     userId: currentUser.id,
                     createdAt: new Date(),
@@ -1172,14 +1936,13 @@
                 });
                 window.showCodeModal(code, orderId);
                 setTimeout(async () => {
-                    const docRef = doc(db, 'tempCodes', code);
+                    const docRef = doc(mainDb, 'tempCodes', code);
                     const docSnap = await getDoc(docRef);
                     if (docSnap.exists()) {
                         await deleteDoc(docRef);
                         console.log(`🗑️ Код ${code} удалён из БД (истекло время)`);
                     }
                 }, 5 * 60 * 1000);
-                // Обновляем карточку
                 const orderCards = document.querySelectorAll('.order-card');
                 orderCards.forEach(card => {
                     const btn = card.querySelector('.btn-code');
@@ -1202,56 +1965,30 @@
             }
         };
 
-        // ========== ПОКАЗ ЗАКАЗОВ ==========
-        window.showOrders = async function() {
-            if (!currentUser) { alert('⚠️ Войдите в систему'); return; }
-            try {
-                const orderRef = collection(db, 'users', currentUser.id, 'orders');
-                const q = query(orderRef, orderBy('createdAt', 'desc'));
-                const snapshot = await getDocs(q);
-                const orders = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-                const container = document.getElementById('orders-list');
-                if (orders.length === 0) {
-                    container.innerHTML = '<p style="text-align:center;color:rgba(255,255,255,0.3);padding:20px 0;">У вас пока нет заказов</p>';
-                } else {
-                    const statusMap = { 'Оформлен': 'pending', 'В пути': 'processing', 'На месте': 'processing', 'Зачисление (в течении 1 часа)': 'processing', 'Зачислено': 'delivered', 'Отменен': 'cancelled' };
-                    let ordersHtml = '';
-                    for (const order of orders) {
-                        const codeQuery = query(collection(db, 'tempCodes'), where('orderId', '==', order.id));
-                        const codeSnapshot = await getDocs(codeQuery);
-                        let codeDisplay = '';
-                        let btnDisabled = false;
-                        let btnText = '🔑 Получить код';
-                        let btnStyle = '';
-                        if (!codeSnapshot.empty) {
-                            const code = codeSnapshot.docs[0].id;
-                            codeDisplay = `<span class="code-display">${code}</span>`;
-                            btnDisabled = true;
-                            btnText = '✅ Код создан';
-                            btnStyle = 'style="background:rgba(74,222,128,0.2);color:#4ADE80;"';
-                        }
-                        ordersHtml += `
-                            <div class="order-card" onclick="window.showOrderDetail('${order.id}')">
-                                <span class="number">№${order.orderNumber}</span>
-                                <span class="status ${statusMap[order.status] || 'pending'}">${order.status}</span>
-                                <span class="amount">${order.total.toFixed(2)} ₽</span>
-                                ${codeDisplay}
-                                <button class="btn-code" ${btnStyle} onclick="event.stopPropagation(); window.generateCode('${order.id}')" ${btnDisabled ? 'disabled' : ''}>${btnText}</button>
-                            </div>
-                        `;
-                    }
-                    container.innerHTML = ordersHtml;
-                }
-                window.openModal('orders-modal');
-            } catch (error) {
-                alert('⚠️ Ошибка загрузки заказов: ' + error.message);
-                console.error(error);
-            }
+        window.showCodeModal = function(code, orderId) {
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay open';
+            modal.id = 'code-modal';
+            modal.innerHTML = `
+                <div class="modal" style="max-width:380px;text-align:center;padding:32px 28px 36px;">
+                    <button class="close-btn" onclick="document.getElementById('code-modal').remove()" style="float:right;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,214,10,0.1);background:rgba(255,214,10,0.04);font-size:18px;cursor:pointer;color:rgba(255,214,10,0.4);transition:all 0.3s;display:flex;align-items:center;justify-content:center;">✕</button>
+                    <div style="font-size:56px;display:block;margin-bottom:8px;">🔑</div>
+                    <h2 style="font-size:22px;font-weight:800;color:#FFFFFF;letter-spacing:-0.5px;">Код создан!</h2>
+                    <p style="color:rgba(255,255,255,0.3);font-size:14px;margin-bottom:16px;">Передайте этот код для проверки заказа</p>
+                    <div style="font-size:36px;font-weight:900;letter-spacing:4px;background:linear-gradient(135deg,#FFD60A,#FF8C00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;padding:8px 0;margin-bottom:12px;">${code}</div>
+                    <div style="font-size:13px;color:rgba(255,255,255,0.2);margin-bottom:20px;">⏱️ Действует 5 минут</div>
+                    <button class="btn-add" onclick="document.getElementById('code-modal').remove()" style="width:100%;padding:14px;border:none;border-radius:60px;background:linear-gradient(135deg,#FFD60A,#FF8C00);font-family:'Inter',sans-serif;font-size:15px;font-weight:700;color:#0f0f1f;cursor:pointer;transition:all 0.3s;box-shadow:0 8px 30px rgba(255,214,10,0.15);">✅ Понятно</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.remove();
+            });
         };
 
         window.showOrderDetail = async function(orderId) {
             try {
-                const orderRef = doc(db, 'users', currentUser.id, 'orders', orderId);
+                const orderRef = doc(mainDb, 'users', currentUser.id, 'orders', orderId);
                 const docSnap = await getDoc(orderRef);
                 if (!docSnap.exists()) { alert('⚠️ Заказ не найден'); return; }
                 const order = docSnap.data();
@@ -1260,6 +1997,15 @@
                 const formattedTime = date.toLocaleTimeString('ru-RU');
                 const statusMap = { 'Оформлен': 'pending', 'В пути': 'processing', 'На месте': 'processing', 'Зачисление (в течении 1 часа)': 'processing', 'Зачислено': 'delivered', 'Отменен': 'cancelled' };
                 const container = document.getElementById('order-detail-content');
+
+                let lolInfo = '';
+                if (order.lolSpend > 0) {
+                    lolInfo += `<div class="detail-row"><span class="label">🤣 Списано LOL</span><span class="value">${order.lolSpend} (${order.lolRubDiscount.toFixed(2)} ₽)</span></div>`;
+                }
+                if (order.lolCashback > 0) {
+                    lolInfo += `<div class="detail-row"><span class="label">🎉 Кешбек LOL (10%)</span><span class="value highlight">+${order.lolCashback} LOL</span></div>`;
+                }
+
                 container.innerHTML = `
                     <div style="margin-bottom:16px;">
                         <div style="font-size:22px;font-weight:800;">Заказ №${order.orderNumber}</div>
@@ -1269,14 +2015,9 @@
                         </div>
                     </div>
                     <div style="margin-bottom:12px;">
-                        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:14px;border-bottom:1px solid rgba(255,255,255,0.03);">
-                            <span style="color:rgba(255,255,255,0.3);">Способ оплаты</span>
-                            <span style="color:rgba(255,255,255,0.7);">${order.paymentMethod === 'nal' ? '💰 Наличные' : '💳 Безнал'}</span>
-                        </div>
-                        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:14px;border-bottom:1px solid rgba(255,255,255,0.03);">
-                            <span style="color:rgba(255,255,255,0.3);">Telegram</span>
-                            <span style="color:rgba(255,255,255,0.7);">${order.telegramUsername || 'не указан'}</span>
-                        </div>
+                        <div class="detail-row"><span class="label">Способ оплаты</span><span class="value">${order.paymentMethod === 'nal' ? '💰 Наличные' : '💳 Безнал'}</span></div>
+                        <div class="detail-row"><span class="label">Telegram</span><span class="value">${order.telegramUsername || 'не указан'}</span></div>
+                        ${lolInfo}
                     </div>
                     <div style="margin-bottom:12px;">
                         <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.2);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">📦 Товары</div>
@@ -1295,7 +2036,7 @@
                     ` : ''}
                     <div style="display:flex;justify-content:space-between;padding:12px 0 0;border-top:2px solid rgba(255,214,10,0.1);font-size:18px;font-weight:700;">
                         <span>Итого</span>
-                        <span style="color:#FFD60A;font-size:22px;">${order.total.toFixed(2)} ₽</span>
+                        <span style="color:#FFD60A;font-size:22px;">${order.finalTotal ? order.finalTotal.toFixed(2) : order.total.toFixed(2)} ₽</span>
                     </div>
                     ${order.status === 'Отменен' ? `
                         <button class="btn-add" style="background:rgba(239,68,68,0.06);color:#F87171;border:1px solid rgba(239,68,68,0.08);margin-top:16px;box-shadow:none;" onclick="window.deleteOrder('${orderId}')">🗑️ Удалить заказ</button>
@@ -1311,7 +2052,7 @@
         window.cancelOrder = async function(orderId) {
             if (!confirm('❓ Вы уверены что хотите отменить заказ?')) return;
             try {
-                await updateDoc(doc(db, 'users', currentUser.id, 'orders', orderId), { status: 'Отменен' });
+                await updateDoc(doc(mainDb, 'users', currentUser.id, 'orders', orderId), { status: 'Отменен' });
                 alert('✅ Заказ отменен');
                 window.closeModal('order-detail-modal');
                 window.showOrders();
@@ -1322,7 +2063,7 @@
         window.deleteOrder = async function(orderId) {
             if (!confirm('❓ Вы уверены что хотите удалить этот заказ?')) return;
             try {
-                await deleteDoc(doc(db, 'users', currentUser.id, 'orders', orderId));
+                await deleteDoc(doc(mainDb, 'users', currentUser.id, 'orders', orderId));
                 alert('✅ Заказ удален');
                 window.closeModal('order-detail-modal');
                 window.showOrders();
@@ -1330,21 +2071,30 @@
             } catch (error) { alert('⚠️ Ошибка удаления: ' + error.message); }
         };
 
-        // ========== ТАББАР DRAG ==========
+        // ================================================================
+        // ====== ТАББАР DRAG ======
+        // ================================================================
         (function() {
             const bar = document.getElementById('tabbar');
             const pill = document.getElementById('pill');
             const tabs = [...document.querySelectorAll('.tab')];
-            const PAD = 6, TOTAL_TABS = 3;
-            let currentIndex = 0, isDragging = false, offsetX = 0;
+            const PAD = 6,
+                TOTAL_TABS = 3;
+            let currentIndex = 0,
+                isDragging = false,
+                offsetX = 0;
+
             function getTabWidth() { return (bar.clientWidth - PAD * 2) / TOTAL_TABS; }
+
             function getPillLeft(index) { return PAD + getTabWidth() * index; }
+
             function moveToIndex(index, animate = true) {
                 if (!animate) bar.classList.add('is-dragging');
                 pill.style.left = getPillLeft(index) + 'px';
                 tabs.forEach((t, i) => t.classList.toggle('active', i === index));
                 if (!animate) requestAnimationFrame(() => bar.classList.remove('is-dragging'));
             }
+
             function startDrag(clientX, tabElement = null) {
                 let activeIdx = tabs.findIndex(t => t.classList.contains('active'));
                 if (activeIdx === -1) activeIdx = 0;
@@ -1358,19 +2108,22 @@
                 pill.style.left = pillLeft + 'px';
                 isDragging = true;
             }
+
             function moveDrag(clientX) {
                 if (!isDragging) return;
                 const rect = bar.getBoundingClientRect();
                 const tabWidth = getTabWidth();
                 let pillCenter = clientX - offsetX;
                 let newLeft = pillCenter - rect.left - tabWidth / 2;
-                const minLeft = PAD, maxLeft = PAD + tabWidth * (TOTAL_TABS - 1);
+                const minLeft = PAD,
+                    maxLeft = PAD + tabWidth * (TOTAL_TABS - 1);
                 newLeft = Math.min(Math.max(newLeft, minLeft), maxLeft);
                 pill.style.left = newLeft + 'px';
                 const nearest = Math.round(Math.min(Math.max((newLeft - PAD) / tabWidth, 0), TOTAL_TABS - 1));
                 tabs.forEach((t, i) => t.classList.toggle('active', i === nearest));
                 bar.classList.add('is-water');
             }
+
             function endDrag(clientX) {
                 if (!isDragging) return;
                 const rect = bar.getBoundingClientRect();
@@ -1388,8 +2141,11 @@
             bar.addEventListener('mousedown', (e) => {
                 if (e.button !== 0 || e.target.closest('.tab')) return;
                 startDrag(e.clientX);
-                const onMouseMove = (ev) => { ev.preventDefault(); moveDrag(ev.clientX); };
-                const onMouseUp = (ev) => { endDrag(ev.clientX); document.removeEventListener('mousemove', onMouseMove); document.removeEventListener('mouseup', onMouseUp); };
+                const onMouseMove = (ev) => { ev.preventDefault();
+                    moveDrag(ev.clientX); };
+                const onMouseUp = (ev) => { endDrag(ev.clientX);
+                    document.removeEventListener('mousemove', onMouseMove);
+                    document.removeEventListener('mouseup', onMouseUp); };
                 document.addEventListener('mousemove', onMouseMove);
                 document.addEventListener('mouseup', onMouseUp);
             });
@@ -1398,8 +2154,11 @@
                     if (e.button !== 0) return;
                     e.preventDefault();
                     startDrag(e.clientX, tab);
-                    const onMouseMove = (ev) => { ev.preventDefault(); moveDrag(ev.clientX); };
-                    const onMouseUp = (ev) => { endDrag(ev.clientX); document.removeEventListener('mousemove', onMouseMove); document.removeEventListener('mouseup', onMouseUp); };
+                    const onMouseMove = (ev) => { ev.preventDefault();
+                        moveDrag(ev.clientX); };
+                    const onMouseUp = (ev) => { endDrag(ev.clientX);
+                        document.removeEventListener('mousemove', onMouseMove);
+                        document.removeEventListener('mouseup', onMouseUp); };
                     document.addEventListener('mousemove', onMouseMove);
                     document.addEventListener('mouseup', onMouseUp);
                 });
@@ -1442,13 +2201,15 @@
             setTimeout(() => bar.classList.remove('is-water'), 300);
         })();
 
-        // ========== ИНИЦИАЛИЗАЦИЯ ==========
+        // ================================================================
+        // ====== ИНИЦИАЛИЗАЦИЯ ======
+        // ================================================================
         async function initDefaultProduct() {
             try {
-                const q = query(collection(db, 'products'), where('name', '==', 'Telegram Stars'));
+                const q = query(collection(mainDb, 'products'), where('name', '==', 'Telegram Stars'));
                 const snapshot = await getDocs(q);
                 if (snapshot.empty) {
-                    await addDoc(collection(db, 'products'), {
+                    await addDoc(collection(mainDb, 'products'), {
                         name: 'Telegram Stars',
                         price: 1.55,
                         image: 'https://i.ibb.co/4nV3g9rw/IMG-7565.webp',
@@ -1470,7 +2231,7 @@
             if (savedUser) {
                 try {
                     const data = JSON.parse(savedUser);
-                    const userDoc = await getDoc(doc(db, 'users', data.id));
+                    const userDoc = await getDoc(doc(mainDb, 'users', data.id));
                     if (userDoc.exists()) {
                         currentUser = { id: data.id, ...userDoc.data() };
                         currentUserData = userDoc.data();
@@ -1479,10 +2240,14 @@
                         renderProfile();
                         renderCart();
                         updateCartBadge();
+                        if (currentUserData.lolId) {
+                            await loadLolUserData(currentUserData.lolId);
+                        }
                     }
                 } catch (e) { localStorage.removeItem('shop_user'); }
             }
             console.log('⭐ Stars Shop готов!');
+            console.log('💰 Кешбек — только по заявке (10% от суммы в LOL)');
         };
 
         if (window.initAppCallback) {
